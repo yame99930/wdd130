@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Riverbend Rafting Co. for trip information, reservation help, or questions about our river adventures.">
+  <meta name="author" content="Imari Agbinze Seosayanmo">
+  <title>Contact Us | Riverbend Rafting Co.</title>
+  <link rel="stylesheet" href="styles/rafting.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <img src="images/riverbend-logo.svg" alt="Riverbend Rafting Co. logo">
+    </a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="trips.html">Trips</a></li>
+        <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contact-page">
+    <h1>Contact Riverbend Rafting Co.</h1>
+
+    <section class="contact-layout" aria-label="Contact information and message form">
+      <div class="contact-information">
+        <h2>Get in touch</h2>
+        <p>Our crew is happy to help you plan a day on the river. Reach us by phone or email, or send us a message.</p>
+        <address>
+          Riverbend Rafting Co.<br>
+          123 Riverbend Way<br>
+          Boise, ID 83702
+        </address>
+        <p><strong>Phone:</strong> <a href="tel:+12085550147">(208) 555-0147</a></p>
+        <p><strong>Email:</strong> <a href="mailto:hello@riverbendrafting.example">hello@riverbendrafting.example</a></p>
+        <iframe
+          class="contact-map"
+          title="Map showing Boise, Idaho"
+          src="https://maps.google.com/maps?q=Boise%2C%20Idaho&t=&z=12&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <form class="contact-form" action="#" method="post">
+        <h2>Send us a message</h2>
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+
+        <fieldset>
+          <legend>What is your message about?</legend>
+          <label><input type="radio" name="purpose" value="general-inquiry" required> General Inquiry</label>
+          <label><input type="radio" name="purpose" value="reservation-question"> Reservation Question</label>
+          <label><input type="radio" name="purpose" value="website-suggestion"> Website Suggestion</label>
+        </fieldset>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+
+        <label class="newsletter-option" for="newsletter">
+          <input type="checkbox" id="newsletter" name="newsletter" value="yes">
+          Please subscribe me to the monthly newsletter
+        </label>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <section class="team-section" aria-labelledby="team-heading">
+      <h2 id="team-heading">Meet the Riverbend crew</h2>
+      <div class="team-profiles">
+        <figure>
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Portrait of Maya Chen">
+          <figcaption><strong>Maya Chen</strong><span>River Operations Manager</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Portrait of Eli Brooks">
+          <figcaption><strong>Eli Brooks</strong><span>Lead River Guide</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Portrait of Sofia Ramirez">
+          <figcaption><strong>Sofia Ramirez</strong><span>Guest Services Coordinator</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Riverbend Rafting Co. | Imari Agbinze Seosayanmo</p>
+    <nav class="socialmedia" aria-label="Social media">
+      <a href="https://facebook.com" aria-label="Riverbend on Facebook"><img src="images/facebook.svg" alt=""></a>
+      <a href="https://linkedin.com" aria-label="Riverbend on LinkedIn"><img src="images/linkedin.svg" alt=""></a>
+      <a href="https://instagram.com" aria-label="Riverbend on Instagram"><img src="images/instagram.svg" alt=""></a>
+    </nav>
+  </footer>
+</body>
+</html>
