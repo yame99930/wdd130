@@ -339,6 +339,216 @@ footer {
   height: 28px;
 }
 
+.button {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 4px;
+  color: #243b3a;
+  background-color: var(--secondary-color);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: #f0c36f;
+}
+
+.welcome-section,
+.trip-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 24px 24px 0;
+  padding: 24px;
+  border-left: 5px solid var(--secondary-color);
+  background-color: #eef6f3;
+}
+
+.welcome-section h2,
+.trip-cta h2 {
+  margin-bottom: 6px;
+}
+
+.welcome-section p,
+.trip-cta p {
+  margin: 0;
+  padding: 0;
+}
+
+.finish-quote {
+  margin: 24px;
+  padding: 28px 32px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  background-color: var(--primary-color);
+  text-align: center;
+}
+
+.finish-quote p {
+  margin: 0 0 12px;
+  padding: 0;
+  font-family: var(--heading-font);
+  font-size: 1.15rem;
+}
+
+.finish-quote cite {
+  font-size: 0.9rem;
+}
+
+.featured-trips {
+  margin: 24px;
+  padding: 8px 0 32px;
+}
+
+.featured-trips h2 {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.featured-grid article {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #c7dad5;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+.featured-grid img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.featured-grid h3,
+.featured-grid p {
+  margin: 12px 14px;
+  padding: 0;
+}
+
+.featured-grid h3 {
+  color: var(--primary-color);
+}
+
+.trips-heading {
+  margin: 0;
+  padding: 34px 24px 20px;
+  text-align: center;
+}
+
+.trips-heading h1 {
+  margin: 4px 0 8px;
+  font-size: 2.2rem;
+}
+
+.trips-heading p {
+  margin: 0;
+  padding: 0;
+}
+
+.trips-heading .eyebrow {
+  color: var(--secondary-color);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trip-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 24px 28px;
+  padding: 0;
+}
+
+.trip-card {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #c7dad5;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+.trip-card img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.trip-card-content {
+  padding: 16px;
+}
+
+.trip-card-content h2 {
+  margin: 4px 0 8px;
+  font-size: 1.35rem;
+}
+
+.trip-card-content p {
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+.trip-card-content .trip-level {
+  color: var(--primary-color);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.trip-table-section {
+  margin: 0 24px 24px;
+  padding: 24px 8px;
+  border-top: 1px solid #b8cfca;
+}
+
+.trip-table-section h2 {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.trip-table-section table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+.trip-table-section th,
+.trip-table-section td {
+  padding: 11px;
+  border: 1px solid #b8cfca;
+  text-align: left;
+}
+
+.trip-table-section thead th {
+  color: #fff;
+  background-color: var(--primary-color);
+}
+
+.trip-table-section tbody tr:nth-child(even) {
+  background-color: #eef6f3;
+}
+
+.trip-cta {
+  margin-bottom: 24px;
+}
+
 @media (max-width: 720px) {
   header {
     flex-direction: column;
@@ -408,5 +618,48 @@ footer {
     flex-direction: column;
     justify-content: center;
     text-align: center;
+  }
+
+  .button {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  .welcome-section,
+  .trip-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 18px 12px 0;
+    padding: 18px;
+  }
+
+  .finish-quote {
+    margin: 18px 12px;
+    padding: 22px 18px;
+  }
+
+  .featured-trips {
+    margin: 18px 12px;
+  }
+
+  .featured-grid,
+  .trip-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-cards {
+    margin: 12px;
+  }
+
+  .trip-table-section {
+    margin: 0 12px 18px;
+  }
+
+  .trips-heading {
+    padding: 24px 12px 14px;
+  }
+
+  .trips-heading h1 {
+    font-size: 1.8rem;
   }
 }
