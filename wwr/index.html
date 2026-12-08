@@ -1,80 +1,301 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore guided whitewater rafting adventures with Riverbend Rafting Co.">
-  <meta name="author" content="Imari Agbinze Seosayanmo">
-  <title>Home | Riverbend Rafting Co.</title>
-  <link rel="stylesheet" href="styles/rafting.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find your next river adventure with Riverstone Rafting.">
+  <title>Riverstone Rafting | Home</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173b3d;
+      --river: #176b70;
+      --foam: #f2f7f3;
+      --sun: #f1bd62;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--foam);
+      font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1rem max(1.5rem, calc((100% - 1120px) / 2));
+      background: var(--white);
+    }
+
+    .brand {
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .site-nav a {
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--river);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    .hero {
+      display: grid;
+      min-height: 490px;
+      place-items: center;
+      padding: 5rem 1.5rem;
+      color: var(--white);
+      text-align: center;
+      background:
+        linear-gradient(120deg, rgb(13 50 53 / 88%), rgb(23 107 112 / 65%)),
+        linear-gradient(155deg, #6ea69b 0 35%, #246e70 35% 58%, #16484d 58%);
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.75rem;
+      color: var(--sun);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      font-size: clamp(2.7rem, 8vw, 5rem);
+      line-height: 1.04;
+    }
+
+    .hero-content > p:not(.eyebrow) {
+      max-width: 610px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: 0.8rem 1.3rem;
+      border: 2px solid transparent;
+      border-radius: 0.35rem;
+      color: var(--white);
+      background: var(--river);
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .hero .button {
+      border-color: var(--white);
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      color: var(--white);
+      background: var(--ink);
+    }
+
+    main {
+      width: min(100% - 3rem, 1000px);
+      margin: 0 auto;
+    }
+
+    .welcome {
+      padding: 4.5rem 0 3rem;
+      text-align: center;
+    }
+
+    .welcome h2,
+    .quote h2,
+    .trip-preview h2 {
+      margin-bottom: 0.75rem;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .welcome > p:last-child {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .trip-preview {
+      padding: 2rem 0 4.5rem;
+      text-align: center;
+    }
+
+    .trip-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .trip-card {
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      background: var(--white);
+      box-shadow: 0 0.5rem 1.5rem rgb(23 59 61 / 8%);
+    }
+
+    .trip-card h3 {
+      margin: 0 0 0.5rem;
+      color: var(--river);
+    }
+
+    .trip-card p {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 0 0 4rem;
+      padding: 2.5rem;
+      border-left: 5px solid var(--sun);
+      border-radius: 0.5rem;
+      background: var(--white);
+    }
+
+    .quote blockquote {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .quote blockquote p {
+      margin-bottom: 0.75rem;
+    }
+
+    .site-footer {
+      padding: 1.5rem;
+      color: var(--white);
+      background: var(--ink);
+      text-align: center;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 700px) {
+      .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .site-nav {
+        gap: 0.6rem 1.1rem;
+      }
+
+      .hero {
+        min-height: 410px;
+      }
+
+      .trip-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .quote {
+        padding: 1.5rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">
-      <img src="images/riverbend-logo.svg" alt="Riverbend Rafting Co. logo">
-    </a>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="trips.html">Trips</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
+  <header class="site-header">
+    <a class="brand" href="index.html">Riverstone Rafting</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="trips.html">Trips</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-content">
+      <p class="eyebrow">Find your current</p>
+      <h1 id="page-title">Make room for adventure</h1>
+      <p>Big splashes, quiet canyon views, and memories made together. Your next river day starts here.</p>
+      <a class="button" href="trips.html">Explore our trips</a>
+    </div>
+  </section>
+
   <main>
-    <section class="hero home-hero" aria-labelledby="home-heading">
-      <img class="hero-image" src="images/hero-rafting.jpg" alt="Rafting team paddling through forest-lined rapids">
-      <h1 id="home-heading">Find Your Next Adventure</h1>
-      <article>
-        <img src="images/crew-rafting.jpg" alt="River guides and guests paddling together">
-        <p>From your first splash to your biggest rapid, Riverbend helps you create unforgettable moments on the river.</p>
-      </article>
+    <section class="welcome" aria-labelledby="welcome-title">
+      <p class="eyebrow">Welcome to Riverstone</p>
+      <h2 id="welcome-title">The river is calling</h2>
+      <p>From first-time paddlers to seasoned adventurers, our friendly guides make it easy to get out, find your rhythm, and enjoy the ride. Bring your sense of adventure—we'll take care of the rest.</p>
     </section>
 
-    <section class="welcome-section">
-      <div>
-        <h2>Adventure begins at Riverbend</h2>
-        <p>Join our experienced guides for safe, welcoming, and exciting rafting trips for families, friends, and first-time paddlers.</p>
-      </div>
-      <a class="button" href="trips.html">Explore Our Trips</a>
-    </section>
-
-    <blockquote class="finish-quote">
-      <p>“Life is a journey, not a destination. As we travel along life's pathway, we encounter challenges, obstacles, and uncertainties. But we must not permit these to divert us from our destiny. We must continue on, even when the road ahead seems uncertain. We must finish strong.”</p>
-      <cite>— President Thomas S. Monson, <em>Finishers Wanted</em>, June 2001</cite>
-    </blockquote>
-
-    <section class="featured-trips" aria-labelledby="featured-heading">
-      <h2 id="featured-heading">Popular Adventures</h2>
-      <div class="featured-grid">
-        <article>
-          <img src="images/hero-rafting.jpg" alt="Calm river scenery with rafting guests">
-          <h3>Scenic River Run</h3>
-          <p>A relaxed half-day trip perfect for families and first-time rafters.</p>
+    <section class="trip-preview" aria-labelledby="preview-title">
+      <p class="eyebrow">Choose your adventure</p>
+      <h2 id="preview-title">A river day for everyone</h2>
+      <div class="trip-cards">
+        <article class="trip-card">
+          <h3>Family Float</h3>
+          <p>A relaxed introduction to the river with calm water, scenic views, and plenty of time together.</p>
         </article>
-        <article>
-          <img src="images/crew-rafting.jpg" alt="Rafting crew navigating whitewater">
-          <h3>Whitewater Challenge</h3>
-          <p>Powerful rapids and expert guidance for adventurous groups.</p>
+        <article class="trip-card">
+          <h3>Whitewater Run</h3>
+          <p>Paddle through lively rapids with an experienced guide leading the way from start to finish.</p>
         </article>
-        <article>
-          <img src="images/hero-rafting.jpg" alt="Wide river surrounded by forest">
+        <article class="trip-card">
           <h3>Full-Day Expedition</h3>
-          <p>Spend the day exploring calm stretches, exciting rapids, and riverside scenery.</p>
+          <p>Take your time on the water with a full day of paddling, river scenery, and riverside breaks.</p>
         </article>
       </div>
+      <a class="button" href="trips.html">View all trips</a>
+    </section>
+
+    <section class="quote" aria-labelledby="quote-title">
+      <p class="eyebrow">Keep moving forward</p>
+      <h2 id="quote-title">The journey matters</h2>
+      <blockquote>
+        <p>“Life is a journey, not a destination. As we travel along life's pathway, we encounter challenges, obstacles, and uncertainties. But we must not permit these to divert us from our destiny. We must continue on, even when the road ahead seems uncertain. We must finish strong.”</p>
+      </blockquote>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 Riverbend Rafting Co. | Imari Agbinze Seosayanmo</p>
-    <nav class="socialmedia" aria-label="Social media">
-      <a href="https://facebook.com" aria-label="Riverbend on Facebook"><img src="images/facebook.svg" alt=""></a>
-      <a href="https://linkedin.com" aria-label="Riverbend on LinkedIn"><img src="images/linkedin.svg" alt=""></a>
-      <a href="https://instagram.com" aria-label="Riverbend on Instagram"><img src="images/instagram.svg" alt=""></a>
-    </nav>
+  <footer class="site-footer">
+    <p>&copy; 2026 Riverstone Rafting. Paddle kindly, leave no trace.</p>
   </footer>
 </body>
 </html>
