@@ -1,55 +1,311 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meet the Riverbend Rafting crew and discover the people and purpose behind our whitewater adventures.">
-  <meta name="author" content="Imari Agbinze Seosayanmo">
-  <title>About Us | Riverbend Rafting Co.</title>
-  <link rel="stylesheet" href="styles/rafting.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the people and purpose behind Riverstone Rafting.">
+  <title>About Us | Riverstone Rafting</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173b3d;
+      --river: #176b70;
+      --foam: #f2f7f3;
+      --sun: #f1bd62;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--foam);
+      font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1rem max(1.5rem, calc((100% - 1120px) / 2));
+      background: var(--white);
+    }
+
+    .brand {
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .site-nav a {
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--river);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    .hero {
+      display: grid;
+      min-height: 390px;
+      place-items: center;
+      padding: 5rem 1.5rem;
+      color: var(--white);
+      text-align: center;
+      background:
+        linear-gradient(120deg, rgb(13 50 53 / 88%), rgb(23 107 112 / 65%)),
+        linear-gradient(155deg, #6ea69b 0 35%, #246e70 35% 58%, #16484d 58%);
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.75rem;
+      color: var(--sun);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      line-height: 1.05;
+    }
+
+    .hero p:last-child {
+      max-width: 590px;
+      margin: 0 auto;
+      font-size: 1.15rem;
+    }
+
+    main {
+      width: min(100% - 3rem, 1000px);
+      margin: 0 auto;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 5rem 0;
+    }
+
+    .story h2,
+    .values h2 {
+      margin-bottom: 1rem;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .story-art {
+      display: grid;
+      min-height: 280px;
+      place-items: center;
+      border-radius: 1rem;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 70% 20%, #8ec4ac 0 8%, transparent 9%),
+        linear-gradient(145deg, transparent 0 42%, #bfd7bd 42% 52%, transparent 53%),
+        linear-gradient(25deg, #154f57 0 38%, #27818a 39% 63%, #b3d4c6 64% 66%, #4d8979 67%);
+      box-shadow: 0 1rem 2rem rgb(23 59 61 / 15%);
+    }
+
+    .story-art span {
+      padding: 0.6rem 1rem;
+      border: 1px solid rgb(255 255 255 / 70%);
+      border-radius: 999px;
+      background: rgb(23 59 61 / 55%);
+      font-weight: 700;
+    }
+
+    .values {
+      padding: 3rem;
+      border-radius: 1rem;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .value-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .value-list h3 {
+      margin: 0 0 0.5rem;
+      color: var(--river);
+    }
+
+    .value-list p {
+      margin-bottom: 0;
+    }
+
+    .callout {
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+
+    .callout h2 {
+      margin-bottom: 0.5rem;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.8rem 1.25rem;
+      border-radius: 0.35rem;
+      color: var(--white);
+      background: var(--river);
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--ink);
+    }
+
+    .site-footer {
+      padding: 1.5rem;
+      color: var(--white);
+      background: var(--ink);
+      text-align: center;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 700px) {
+      .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .site-nav {
+        gap: 0.6rem 1.1rem;
+      }
+
+      .story,
+      .value-list {
+        grid-template-columns: 1fr;
+      }
+
+      .story {
+        gap: 2rem;
+        padding: 3.5rem 0;
+      }
+
+      .story-art {
+        min-height: 220px;
+      }
+
+      .values {
+        padding: 2rem 1.5rem;
+      }
+
+      .value-list {
+        gap: 1.5rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">
-      <img src="images/riverbend-logo.svg" alt="Riverbend Rafting Co. logo">
-    </a>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" aria-current="page">About Us</a></li>
-        <li><a href="trips.html">Trips</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
+  <header class="site-header">
+    <a class="brand" href="index.html">Riverstone Rafting</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About Us</a>
+      <a href="trips.html">Trips</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <div class="hero">
-      <img class="hero-image" src="images/hero-rafting.jpg" alt="Rafting teams paddling through a calm, forest-lined river">
-      <h1>Riverbend Rafting Co.</h1>
-      <article>
-        <img src="images/crew-rafting.jpg" alt="A rafting crew paddles together through whitewater">
-        <p>At Riverbend, every rapid is better shared. Our experienced guides bring people together for memorable days on the water, with safety, respect for the river, and a little splash of adventure at the heart of every trip.</p>
-      </article>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-content">
+      <p class="eyebrow">Good people. Great rivers.</p>
+      <h1 id="page-title">Our story flows with the river</h1>
+      <p>We bring people together for safe, memorable adventures on the water and help them leave the river better than they found it.</p>
     </div>
+  </section>
 
-    <section class="history">
-      <h2>History</h2>
-      <p>Riverbend began with a borrowed raft, a stretch of river we loved, and a promise to show more people the joy of running it together. Since our first summer on the water, we have grown into a close-knit crew of guides who still believe the best stories start downstream.</p>
+  <main>
+    <section class="story" aria-labelledby="story-title">
+      <div>
+        <p class="eyebrow">The Riverstone difference</p>
+        <h2 id="story-title">A little more than a rafting trip</h2>
+        <p>Riverstone Rafting began with a simple idea: the best days are spent outside, shared with good company. Our local guides know these waterways, love what they do, and make room for every kind of adventurer.</p>
+        <p>Whether it is your first time holding a paddle or your next family tradition, we make the journey welcoming, thoughtful, and full of stories worth taking home.</p>
+      </div>
+      <div class="story-art" role="img" aria-label="Illustration of a winding river through green mountains">
+        <span>Find your current</span>
+      </div>
     </section>
 
-    <section class="adventures">
-      <h2>Adventure Awaits You!</h2>
+    <section class="values" aria-labelledby="values-title">
+      <p class="eyebrow">What guides us</p>
+      <h2 id="values-title">Adventure with purpose</h2>
+      <div class="value-list">
+        <article>
+          <h3>Safety first</h3>
+          <p>Experienced guides, clear instruction, and well-maintained gear help everyone feel ready for the ride.</p>
+        </article>
+        <article>
+          <h3>Respect the river</h3>
+          <p>We practice low-impact travel and care for the places that make our adventures possible.</p>
+        </article>
+        <article>
+          <h3>Make it welcoming</h3>
+          <p>Kindness and teamwork belong on every trip, whether you come solo or bring the whole crew.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="callout" aria-labelledby="callout-title">
+      <h2 id="callout-title">Ready to meet us on the water?</h2>
+      <p>Explore a trip and start planning your next river day.</p>
+      <a class="button" href="trips.html">See our trips</a>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 Riverbend Rafting Co. | Imari Agbinze Seosayanmo</p>
-    <nav class="socialmedia" aria-label="Social media">
-      <a href="https://facebook.com" aria-label="Riverbend on Facebook"><img src="images/facebook.svg" alt=""></a>
-      <a href="https://linkedin.com" aria-label="Riverbend on LinkedIn"><img src="images/linkedin.svg" alt=""></a>
-      <a href="https://instagram.com" aria-label="Riverbend on Instagram"><img src="images/instagram.svg" alt=""></a>
-    </nav>
+  <footer class="site-footer">
+    <p>&copy; 2026 Riverstone Rafting. Paddle kindly, leave no trace.</p>
   </footer>
 </body>
 </html>
